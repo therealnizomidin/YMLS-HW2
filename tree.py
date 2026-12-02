@@ -39,7 +39,7 @@ def gini(y):
     """
     counts = np.bincount (y)
     p = counts / len (y)
-    return 1 - np.sum (p ** 2)
+    return float(1 - np.sum (p ** 2))
 
 
 
@@ -75,7 +75,7 @@ def variance(y):
     mean = np.mean (y)
     differences = y - mean
     squared = differences ** 2
-    return np.sum (squared) / len (y)
+    return float(np.sum (squared) / len (y))
 
 
 
@@ -95,7 +95,7 @@ def mad_median(y):
     median = np.median (y)
     differences = y - median
     absolute = np.abs (differences)
-    return np.mean (absolute)
+    return float(np.mean (absolute))
 
 
 CRITERIA = {"gini": gini, "entropy": entropy, "variance": variance, "mad_median": mad_median}
